@@ -17,7 +17,7 @@ jobs:
   code-quality:
     name: Code Quality
     if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -49,18 +49,18 @@ jobs:
 
   unit-tests-ubuntu:
     name: Unit Tests (ubuntu-latest)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: echo "Docs-only PR, skipping unit tests."
 
   unit-tests-macos:
     name: Unit Tests (macos-14)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: echo "Docs-only PR, skipping unit tests."
 
   unit-tests-windows:
     name: Unit Tests (windows-2022)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: echo "Docs-only PR, skipping unit tests."

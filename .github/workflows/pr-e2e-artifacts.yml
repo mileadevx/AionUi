@@ -16,7 +16,7 @@ env:
 jobs:
   e2e-artifacts:
     name: E2E Artifacts (Linux)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
 
     steps:
