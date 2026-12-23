@@ -36,7 +36,7 @@ jobs:
   # 自动重试 workflow（当构建失败时）
   auto-retry-workflow:
     name: Auto Retry on Build Failure
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: build-pipeline
     # 关键：只在首次失败时触发，避免无限循环
     if: |
@@ -92,7 +92,7 @@ jobs:
   # 自动创建tag（仅 dev 分支推送时）
   create-tag:
     name: Create Tag from Branch
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-pipeline]
     if: success() && github.ref == 'refs/heads/dev'
     outputs:
@@ -198,7 +198,7 @@ jobs:
   # 发布到 GitHub Releases
   release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-pipeline, create-tag]
     # Tag 推送时 create-tag 会被跳过，所以需要检查两种情况（排除 -dev- tag 避免重复）
     if: always() && needs.build-pipeline.result == 'success' && (needs.create-tag.result == 'success' || (startsWith(github.ref, 'refs/tags/') && !contains(github.ref, '-dev-')))
